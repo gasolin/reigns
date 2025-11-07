@@ -6,6 +6,8 @@ import { MoonStarIcon, StarIcon, SunIcon } from 'lucide-react-native';
 import { useColorScheme } from 'nativewind';
 import * as React from 'react';
 import { Image, type ImageStyle, View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler'
+import { Swiper, type SwiperCardRefType } from 'rn-swiper-list';
 
 const LOGO = {
   light: require('@/assets/images/react-native-reusables-light.png'),
@@ -27,7 +29,7 @@ export default function Screen() {
   const { colorScheme } = useColorScheme();
 
   return (
-    <>
+    <GestureHandlerRootView>
       <Stack.Screen options={SCREEN_OPTIONS} />
       <View className="flex-1 items-center justify-center gap-8 p-4">
         <Image source={LOGO[colorScheme ?? 'light']} style={IMAGE_STYLE} resizeMode="contain" />
@@ -53,7 +55,7 @@ export default function Screen() {
           </Link>
         </View>
       </View>
-    </>
+    </GestureHandlerRootView>
   );
 }
 
